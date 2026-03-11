@@ -1,0 +1,129 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TicTacToe.MainPage"             
+             Title="Tres en raya"
+             BackgroundColor="#2C2C2C">
+
+    <ContentPage.Resources>
+        <Color x:Key="Green">#07F5B3</Color>
+        <Color x:Key="Purple">#F5077A</Color>
+        <Color x:Key="Dark">#2C2C2C</Color>
+        <Color x:Key="Mid">#9AA0C4</Color>
+        <Color x:Key="Border">#EEF0FB</Color>
+
+        <Style x:Key="Titles" TargetType="Label">
+            <Setter Property="FontSize" Value="52" />
+            <Setter Property="HorizontalOptions" Value="Center" />
+            <Setter Property="TextColor" Value="{StaticResource Mid}" />
+        </Style>
+        <Style x:Key="Titles2" TargetType="Label">
+            <Setter Property="FontSize" Value="36" />
+            <Setter Property="HorizontalOptions" Value="Center" />
+            <Setter Property="TextColor" Value="{StaticResource Mid}" />
+        </Style>
+        <Style x:Key="PlainText" TargetType="Label">
+            <Setter Property="FontSize" Value="23" />
+            <Setter Property="HorizontalOptions" Value="Center" />
+            <Setter Property="TextColor" Value="{StaticResource Mid}" />
+        </Style>
+        <Style x:Key="Borders" TargetType="Border">
+            <Setter Property="BackgroundColor" Value="{StaticResource Border}" />
+            <Setter Property="HorizontalOptions" Value="Center" />
+            <Setter Property="Stroke" Value="{StaticResource Mid}" />
+            <Setter Property="StrokeThickness" Value="4" />
+            <Setter Property="Padding" Value="16" />
+            <Setter Property="Margin" Value="0,0,0,14" />
+        </Style>
+        <Style x:Key="GameButton" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="{StaticResource Green}" />
+            <Setter Property="HorizontalOptions" Value="Fill" />
+            <Setter Property="VerticalOptions" Value="Fill" />
+            <Setter Property="BorderColor" Value="{StaticResource Purple}" />
+            <Setter Property="BorderWidth" Value="4" />
+            <Setter Property="Padding" Value="24" />
+            <Setter Property="Margin" Value="0,0,0,14" />
+        </Style>
+        <Style x:Key="Buttons" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="{StaticResource Mid}" />
+            <Setter Property="HorizontalOptions" Value="Center" />
+            <Setter Property="TextColor" Value="{StaticResource Purple}" />
+            <Setter Property="FontSize" Value="23" />
+            <Setter Property="Padding" Value="16" />
+            <Setter Property="Margin" Value="0,0,0,14" />
+        </Style>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,*,Auto"
+          RowSpacing="20">
+
+        <!-- Encabezado; Datos de la partida y título -->
+        <VerticalStackLayout Grid.Row="0" HorizontalOptions="Center">
+            <Label Text="TicTacToe" Style="{StaticResource Titles}" />
+            <HorizontalStackLayout Spacing="20" >
+                <Border Style="{StaticResource Borders}" HorizontalOptions="Start">
+                    <VerticalStackLayout HorizontalOptions="Center">
+                        <Label x:Name="P1Victory" Text="Victorias Jugador 1" Style="{StaticResource Titles2}" />
+                        <Label x:Name="P1VText" Text="0" Style="{StaticResource PlainText}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource Borders}" HorizontalOptions="Center">
+                    <VerticalStackLayout HorizontalOptions="Center">
+                        <Label x:Name="TurnTitle" Text="Turno" Style="{StaticResource Titles2}" />
+                        <Label x:Name="TurnText" Text="Jugador 1" Style="{StaticResource PlainText}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource Borders}" HorizontalOptions="End">
+                    <VerticalStackLayout HorizontalOptions="Center">
+                        <Label x:Name="P2Victory" Text="Victorias Jugador 2" Style="{StaticResource Titles2}" />
+                        <Label x:Name="P2VText" Text="0" Style="{StaticResource PlainText}" />
+                    </VerticalStackLayout>
+                </Border>
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+
+        <!-- Cuadrícula de juego -->
+        <Border Grid.Row="1" Background="{StaticResource Dark}" Padding="16">
+            <Grid x:Name="GameGrid"
+                  RowDefinitions="*,*,*"
+                  RowSpacing="10"
+                  ColumnDefinitions="*,*,*"
+                  ColumnSpacing="10">
+
+                <Button Grid.Row="0" Grid.Column="0" Clicked="OnGameClicked" Style="{StaticResource GameButton}" />
+                <Button Grid.Row="0" Grid.Column="1" Clicked="OnGameClicked" Style="{StaticResource GameButton}" />
+                <Button Grid.Row="0" Grid.Column="2" Clicked="OnGameClicked" Style="{StaticResource GameButton}" />
+
+                <Button Grid.Row="1" Grid.Column="0" Clicked="OnGameClicked" Style="{StaticResource GameButton}" />
+                <Button Grid.Row="1" Grid.Column="1" Clicked="OnGameClicked" Style="{StaticResource GameButton}" />
+                <Button Grid.Row="1" Grid.Column="2" Clicked="OnGameClicked" Style="{StaticResource GameButton}" />
+
+                <Button Grid.Row="2" Grid.Column="0" Clicked="OnGameClicked" Style="{StaticResource GameButton}" />
+                <Button Grid.Row="2" Grid.Column="1" Clicked="OnGameClicked" Style="{StaticResource GameButton}" />
+                <Button Grid.Row="2" Grid.Column="2" Clicked="OnGameClicked" Style="{StaticResource GameButton}" />
+
+            </Grid>
+        </Border>
+
+        <!-- Botones de reinicio y de cerrar partida -->
+        <HorizontalStackLayout Grid.Row="2" Spacing="20" HorizontalOptions="Center">
+            <Button
+                x:Name="ExitGame"
+                Text="Salir" 
+                SemanticProperties.Hint="Exists app"
+                Style="{StaticResource Buttons}"
+                Clicked="OnExitClicked" />
+
+            <Button
+                x:Name="PlayAgain"
+                Text="Jugar de nuevo" 
+                SemanticProperties.Hint="Reloads the game"
+                Style="{StaticResource Buttons}"
+                Clicked="OnReloadClicked" />
+        </HorizontalStackLayout>
+
+    </Grid>
+
+</ContentPage>
